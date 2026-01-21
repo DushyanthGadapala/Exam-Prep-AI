@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Report - ExamPrepAI</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Times+New+Roman:ital,wght@0,400;0,700;1,400&family=Arial:wght@400;700&display=swap');
+
+        :root {
+            --primary: #000000;
+            --text: #000000;
+            --bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Times New Roman', serif;
+            line-height: 1.8;
+            /* Academic line spacing */
+            color: var(--text);
+            max-width: 210mm;
+            margin: 0 auto;
+            background: var(--bg);
+            padding: 2.54cm;
+            /* Screen padding simulating A4 */
+        }
+
+        /* Print Styling */
+        @page {
+            size: A4;
+            margin: 2.54cm;
+            /* Standard 1 inch academic margin on all sides */
+        }
+
+        @media print {
+            body {
+                width: 100%;
+                height: 100%;
+                padding: 0;
+                /* Remove body padding to let @page handle margins */
+                margin: 0;
+                max-width: none;
+            }
+
+            .page-break {
+                page-break-before: always;
+            }
+
+            /* Ensure headings don't split weirdly */
+            h1,
+            h2,
+            h3,
+            p {
+                page-break-inside: avoid;
+            }
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Arial', sans-serif;
+            /* Headings often sans-serif in reports */
+            color: #000000;
+            page-break-after: avoid;
+        }
+
+        h1 {
+            font-size: 24pt;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            font-size: 16pt;
+            border-bottom: 1px solid #000;
+            padding-bottom: 0.2rem;
+            margin-top: 2rem;
+            text-transform: uppercase;
+        }
+
+        h3 {
+            font-size: 14pt;
+            margin-top: 1.5rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            text-align: justify;
+            font-size: 12pt;
+        }
+
+        /* Cover Page Styling */
+        .cover-page {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            /* Center vertically */
+            align-items: center;
+            /* Center horizontally */
+            text-align: center;
+            border: 2px solid #000;
+            padding: 2rem;
+        }
+
+        .university-name {
+            font-size: 22pt;
+            font-weight: bold;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+        }
+
+        .project-title {
+            font-size: 28pt;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            text-decoration: underline;
+        }
+
+        .submission-text {
+            font-size: 14pt;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .student-details {
+            margin-top: 4rem;
+            font-size: 16pt;
+            font-weight: bold;
+        }
+
+        /* Footer/Header for pages */
+        .page-number {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 10pt;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Cover Page -->
+    <div class="cover-page">
+        <div class="university-name">
+            A Project Report on
+        </div>
+
+        <div class="project-title">ExamPrepAI</div>
+
+        <div class="submission-text">
+            Submitted in partial fulfillment of the requirements for the degree of<br>
+            <strong>Bachelor of Technology</strong>
+        </div>
+
+        <div class="student-details">
+            <p>By</p>
+            <p><strong>Gadapala Dushyanth</strong></p>
+            <p>(Roll No: 2210030454)</p>
+        </div>
+
+        <div style="margin-top: 5rem; font-size: 12pt;">
+            Department of Computer Science and Engineering
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- Abstract -->
+    <h1 style="margin-top: 2rem;">Abstract</h1>
+    <p>
+        In the contemporary educational landscape, the challenge is no longer access to information, but rather the
+        personalization of learning. Traditional educational models, characterized by static curricula and
+        one-size-fits-all teaching methods, often fail to address the unique pace and learning style of individual
+        students. This discrepancy can lead to disengagement and suboptimal academic performance.
+    </p>
+    <p>
+        <strong>ExamPrepAI</strong> is a web-based responsive application designed to bridge this gap through the
+        application of Artificial Intelligence. The system leverages Large Language Models (LLMs) to function as an
+        intelligent, context-aware tutor tailored to the specific needs of the user. Unlike conventional search engines
+        or static wikis, ExamPrepAI engages the student in a dynamic dialogue, clarifying complex concepts, generating
+        personalized study schedules, and tracking academic progress.
+    </p>
+    <p>
+        This project report details the design and implementation of ExamPrepAI using the Next.js framework and the Groq
+        inference engine. It demonstrates how modern web technologies can be integrated with AI to create a scalable,
+        user-centric educational tool that empowers students to take control of their learning outcomes.
+    </p>
+
+    <div class="page-break"></div>
+
+    <!-- Table of Contents (Simplified) -->
+    <!-- <h2>Table of Contents</h2> ... (Skipped for brevity in generation, but implied structure) -->
+
+    <!-- Chapter 1: Introduction -->
+    <h2>1. Introduction</h2>
+
+    <h3>1.1 Project Overview</h3>
+    <p>
+        The rapid advancement of Artificial Intelligence has opened new avenues for transforming the education sector.
+        ExamPrepAI is an initiative to harness this potential, creating a platform that acts as a comprehensive study
+        companion. The project focuses on democratizing access to high-quality, personalized tutoring, which was
+        previously a resource limited by cost and availability.
+    </p>
+
+    <h3>1.2 Importance of the Project</h3>
+    <p>
+        Students today face immense pressure to perform in competitive environments. The cognitive load of organizing
+        study materials, understanding dense academic texts, and managing time can be overwhelming. ExamPrepAI
+        alleviates these burdens by automating the planning process and providing instant simplification of difficult
+        topics, thereby reducing academic stress and improving efficiency.
+    </p>
+
+    <!-- Chapter 2: Literature Survey / System Analysis -->
+    <h2>2. System Analysis</h2>
+
+    <h3>2.1 Existing System</h3>
+    <p>
+        Currently, students rely on a fragmented ecosystem of tools: textbooks for content, YouTube for video
+        explanations, and static websites for syllabi. While these resources are abundant, they lack cohesion. A student
+        might watch a video but have no mechanism to ask a follow-up question. Furthermore, generic AI chatbots (like
+        standard ChatGPT) often lack the specific UI/UX tailored for long-term study sessions, such as distraction-free
+        modes or persistent learning paths.
+    </p>
+
+    <h3>2.2 Problem Statement</h3>
+    <p>
+        The primary issues with the existing setup are:
+        <br>1. <strong>Lack of Context:</strong> Generic tools do not track a student's ongoing progress or weak areas.
+        <br>2. <strong>Information Overload:</strong> Searching for a topic yields millions of results, causing analysis
+        paralysis.
+        <br>3. <strong>Passive Learning:</strong> Most resources involve passive consumption (reading/watching) rather
+        than active engagement (questioning/quizzing).
+    </p>
+
+    <h3>2.3 Proposed System</h3>
+    <p>
+        ExamPrepAI proposes an integrated solution where the content adapts to the user. The system provides:
+        <br>&bull; A centralized dashboard to visualize progress.
+        <br>&bull; An interactive AI Agent capable of Socratic questioning methods.
+        <br>&bull; A Learning Path generator that breaks down large goals into manageable milestones.
+    </p>
+
+    <div class="page-break"></div>
+
+    <!-- Chapter 3: Implementation -->
+    <h2>3. System Design & Implementation</h2>
+
+    <h3>3.1 Technology Stack</h3>
+    <p>
+        The selection of technologies for ExamPrepAI was driven by the need for performance, scalability, and developer
+        experience.
+    </p>
+    <p>
+        <strong>Frontend: Next.js 16 (React Framework)</strong><br>
+        Next.js was chosen for its robust Server-Side Rendering (SSR) capabilities, ensuring that the application is
+        fast and SEO-friendly. The 'App Router' architecture allows for efficient routing and layout management.
+    </p>
+    <p>
+        <strong>User Interface: Tailwind CSS v4</strong><br>
+        To ensure a modern and focused user experience, Tailwind CSS was utilized. It enables a "Glassmorphism" design
+        language—using semi-transparent backgrounds and blurs—which creates a calm, clutter-free environment suitable
+        for studying.
+    </p>
+    <p>
+        <strong>Artificial Intelligence: Groq & Vercel AI SDK</strong><br>
+        The backend communicates with the Groq inference engine, specifically utilizing the Llama 3.3 70B model. Groq
+        was selected over competitors due to its specialized LPU (Language Processing Unit) architecture, which delivers
+        text generation at exceptionally high speeds, making the conversation feel natural and instantaneous.
+    </p>
+
+    <h3>3.2 Modules Description</h3>
+    <p>
+        <strong>Chat Module:</strong> Built with a custom Request-Response architecture, this module handles the primary
+        interaction. It sanitizes user input, manages the conversation history, and displays AI responses in rendered
+        Markdown for readability.
+    </p>
+    <p>
+        <strong>Dashboard Module:</strong> This component serves as the landing page, aggregating data on the user's
+        study streaks and providing quick access shortcuts to recent topics.
+    </p>
+    <p>
+        <strong>Learning Path Module:</strong> A form-based interface where users define their subject and expertise
+        level to receive a structured week-by-week study plan.
+    </p>
+
+    <div class="page-break"></div>
+
+    <!-- Chapter 4: Conclusion -->
+    <h2>4. Conclusion & Future Scope</h2>
+
+    <h3>4.1 Conclusion</h3>
+    <p>
+        ExamPrepAI successfully demonstrates the viability of AI-driven personalized tutoring. By integrating advanced
+        Language Models with a user-centric web interface, the project solves the critical problem of passive and
+        impersonal learning. It provides students with a tool that is available 24/7, patient, and infinitely
+        knowledgeable within its training data, effectively acting as a private tutor.
+    </p>
+
+    <h3>4.2 Future Enhancements</h3>
+    <p>
+        The platform lays a strong foundation for future development. Upcoming features include:
+        <br>&bull; <strong>Database Integration:</strong> Implementing PostgreSQL to permanently store user chat history
+        and progress.
+        <br>&bull; <strong>Voice Interaction:</strong> Enabling speech-to-text for a hands-free study experience.
+        <br>&bull; <strong>File Analysis:</strong> Allowing students to upload their PDF textbooks for specific Q&A
+        based on their course material.
+    </p>
+
+    <br><br><br>
+
+
+</body>
+
+</html>
